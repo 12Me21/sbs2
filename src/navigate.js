@@ -39,7 +39,7 @@ class ViewSlot {
 				Nav.slots.splice(x, 1)
 			this.destroy()
 			Nav.set_address(false)
-			Lp.flush_statuses() // hack, since normally statuses are flushed by the new view (which they probably shouldn't be?) and we can't rely on that here
+			Nav.after_destroy_slots()
 		}
 		
 		Object.seal(this)
@@ -114,18 +114,13 @@ class ViewSlot {
 		return true
 	}
 	
+	// danger: this does not remove the slot from Nav.slots or Nav.focused
+	// be sure to call Nav.after_destroy_slots() afterwards for now
 	destroy() {
 		if (this.view && View.protected.has(this.view)) {
 			let r = confirm("are you sure you want to leave this view?")
 			if (!r)
 				return false
-		}
-		
-		if (Nav.focused==this) {
-			if (Nav.slots[0])
-				Nav.slots[0].set_focus()
-			else
-				Nav.focused=null
 		}
 		this.cancel()
 		this.switch_view(null)
@@ -398,9 +393,23 @@ const Nav = NAMESPACE({
 		this.slots.length = urls.length
 		
 		this.set_address(true)
+		
 		for (let i=0; i<this.slots.length; i++)
 			if (changed[i])
 				this.slots[i].load()
+		
+		this.after_destroy_slots()
+	},
+	
+	after_destroy_slots() {
+		Lp.flush_statuses() // TODO: hack, since normally statuses are flushed by the new view (which they probably shouldn't be?) and we can't rely on that here
+		
+		if (this.slots.find(s=>s==this.focused))
+			return
+		// if we couldnt find the focused slot, pick a new one:
+		this.focused = this.slots[0] || null
+		if (this.focused)
+			this.focused.set_focus()
 	},
 	
 	start() {
