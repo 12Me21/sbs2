@@ -403,13 +403,12 @@ const Nav = NAMESPACE({
 	
 	after_destroy_slots() {
 		Lp.flush_statuses() // TODO: hack, since normally statuses are flushed by the new view (which they probably shouldn't be?) and we can't rely on that here
-		
 		if (this.slots.find(s=>s==this.focused))
 			return
 		// if we couldnt find the focused slot, pick a new one:
-		this.focused = this.slots[0] || null
-		if (this.focused)
-			this.focused.set_focus()
+		let nf = this.slots[0] || null
+		if (nf)
+			nf.set_focus()
 	},
 	
 	start() {
