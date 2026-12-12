@@ -38,7 +38,13 @@ class UserView extends BaseView {
 		//let activity = resp.activity
 		//let ca = resp.commentaggregate
 		//let content = resp.content
-		this.Slot.set_title(user.username)
+		if (CODES.UserType.group == user.type) {
+			this.Slot.set_title(`Group: ${user.username}`)
+		} else {
+			this.Slot.set_title(user.username)
+		}
+		// todo: for groups, show a list of users in the group
+		// and for all users, have a way to view/edit user data. edituser view? or maybe just a state on user view, tbh.  we don't need an edit view for every thing, waste of time.
 		
 		this.$avatar.src = Draw.avatar_url(user, 300)
 		if (userpage) {
