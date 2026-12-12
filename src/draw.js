@@ -360,7 +360,7 @@ class StatusDisplay {
 	}
 	// when a user's avatar etc. changes
 	redraw_user(user) {
-		if (this.statuses[user.id]) {
+		if (this.statuses()[user.id]) {
 			//log = 'redraw user?'
 			this.redraw()
 		}
