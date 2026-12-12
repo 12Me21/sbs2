@@ -10,6 +10,8 @@ class EditView extends BaseView {
 		this.sections_invalid = true
 		this.text = null
 		this.modified = false
+		this.perm_editor = new PermEditor()
+		this.$permission_editor.replaceWith(this.perm_editor.$root)
 		
 		this.resize = new ResizeBar(this.$top, this.$resize, 'top', null, '400') // todo pick a better size here
 		
@@ -198,6 +200,7 @@ class EditView extends BaseView {
 		this.$edit_keywords.value = page.keywords.join(" ")
 		this.$edit_name.value = page.name
 		this.$edit_type.value = page.literalType
+		this.perm_editor.set_data(page.permissions)
 		
 		this.$preview_button.checked = false
 		this.toggle_preview(false)
@@ -286,6 +289,7 @@ EditView.template = HTML`
 			<label class='edit-field'>Kind:<input $=edit_type placeholder=literalType></label>
 			<label class='edit-field'>Keywords:<input $=edit_keywords style=word-spacing:0.5em></label>
 			<label class='edit-field'>Markup:<input $=edit_markup placeholder=markupLang></label>
+			<br $=permission_editor>
 			<textarea $=data style="resize:none;" class='FILL code-textarea'></textarea>
 		</div>
 	</div>
