@@ -1220,7 +1220,7 @@ not-sidebar {
 	margin-bottom: 0.25rem;
 	font-weight: 500;
 }
-.edit-field > input {
+.edit-field > input, .edit-field > select {
 	font-weight: normal;
 	flex: 1;
 	margin-left: 0.25rem;

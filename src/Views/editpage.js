@@ -31,6 +31,7 @@ class EditView extends BaseView {
 			data.name = this.$edit_name.value
 			data.literalType = this.$edit_type.value
 			data.values.markupLang = this.$edit_markup.value || "plaintext"
+			data.contentType = +this.$create_type.value
 			
 			let text
 			if (this.current_section == null) {
@@ -178,10 +179,12 @@ class EditView extends BaseView {
 		this.page = page
 		this.text = this.page.text
 		//$editorSave.textContent = creating ? "Create" : "Save"
-		if (!creating)
+		if (!creating) {
 			this.Slot.add_header_links([
 				{label:"back", href:"#page/"+page.id},
 			])
+			this.$create_type_label.hidden = true
+		}
 		this.$textarea.value = page.text //todo: preserve undo?
 		// only show writable fields
 		let writable = {}
@@ -200,6 +203,7 @@ class EditView extends BaseView {
 		this.$edit_keywords.value = page.keywords.join(" ")
 		this.$edit_name.value = page.name
 		this.$edit_type.value = page.literalType
+		this.$create_type.value = page.contentType
 		this.perm_editor.set_data(page.permissions)
 		
 		this.$preview_button.checked = false
@@ -286,6 +290,7 @@ EditView.template = HTML`
 			<label>Description:<input $=description></label>
 			<label>Parent ID:<input $=description type=number></label>-->
 			<label class='edit-field'>Title:<input $=edit_name></label>
+			<label class='edit-field' $=create_type_label>Type:<select $=create_type><option value=1 selected>page</option><option value=4>userpage</option></select></label>
 			<label class='edit-field'>Kind:<input $=edit_type placeholder=literalType></label>
 			<label class='edit-field'>Keywords:<input $=edit_keywords style=word-spacing:0.5em></label>
 			<label class='edit-field'>Markup:<input $=edit_markup placeholder=markupLang></label>
